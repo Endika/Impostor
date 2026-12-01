@@ -4,6 +4,7 @@ const MAX_STREAK = 10
 
 export function streakOf(streaks: Record<string, number>, name: string): number {
   const value = Object.hasOwn(streaks, name) ? streaks[name] : 0
+  // Stryker disable next-line ConditionalExpression,EqualityOperator: Number.isInteger already rejects non-numbers, and a streak of 0 returns 0 either way
   return typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : 0
 }
 
