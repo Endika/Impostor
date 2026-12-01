@@ -18,10 +18,7 @@ export function roleCardFace(
     return { title: t('reveal.crew'), display: assignment.word, support: t('reveal.crewHint') }
   }
   const others = assignment.players.filter((p) => p.isImpostor && p.id !== player.id)
-  const names =
-    impostorsSeeEachOther && assignment.impostorIds.length >= 2 && others.length > 0
-      ? others.map((p) => p.name).join(', ')
-      : null
+  const names = impostorsSeeEachOther ? others.map((p) => p.name).join(', ') : ''
   return {
     title: t('reveal.impostor'),
     display: player.clue ?? t('reveal.noClueWord'),

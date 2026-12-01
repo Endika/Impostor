@@ -90,7 +90,21 @@ describe('drawByStreaks', () => {
   })
 })
 
+describe('drawByStreaks boundaries', () => {
+  it('breaks a tie on the cumulative weight towards the later candidate', () => {
+    expect(drawByStreaks(['Ana', 'Ben'], 1, {}, () => 0.5)).toEqual([1])
+  })
+
+  it('falls back to the last candidate when rng reaches the total', () => {
+    expect(drawByStreaks(['Ana', 'Ben', 'Cleo'], 1, {}, () => 1)).toEqual([2])
+  })
+})
+
 describe('nextStreaks', () => {
+  it('keys the streaks by trimmed name', () => {
+    expect(nextStreaks({ Ana: 1 }, [{ name: ' Ana ', hit: true }])).toEqual({ Ana: 2 })
+  })
+
   it('adds one to impostors, resets crew and keeps absent players', () => {
     const next = nextStreaks({ Ana: 2, Ben: 3, Zoe: 4 }, [
       { name: 'Ana', hit: true },

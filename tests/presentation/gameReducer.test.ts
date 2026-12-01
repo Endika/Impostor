@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { gameReducer, initialState } from '../../src/presentation/state/gameReducer'
 import { InMemoryWordBank } from '../../src/domain/content/InMemoryWordBank'
-import type { GameState } from '../../src/presentation/state/gameReducer'
+import type { GameAction, GameState } from '../../src/presentation/state/gameReducer'
 import type { GameConfig } from '../../src/domain/game/types'
 
 const bank = new InMemoryWordBank({
@@ -136,9 +136,69 @@ describe('gameReducer', () => {
     expect(s).toEqual(initialState)
   })
 
-  it('NEXT_REVEAL is a no-op without an assignment', () => {
-    const s = gameReducer(initialState, { type: 'NEXT_REVEAL' })
-    expect(s).toEqual(initialState)
+  it.each([
+    'NEXT_REVEAL',
+    'END_ROUND',
+    'START_GUESS',
+    'GUESS_FAILED',
+    'CAST_VOTE',
+    'IMPOSTOR_GUESSED_RIGHT',
+  ] as const)('%s is a no-op without an assignment', (type) => {
+    const state = { ...initialState, screen: 'round' as const }
+    const action = { type, playerId: 'p1', votedPlayerId: 'p1' } as GameAction
+    expect(gameReducer(state, action)).toBe(state)
+  })
+
+  it('ignores an unknown action', () => {
+    expect(gameReducer(initialState, { type: 'NOPE' } as unknown as GameAction)).toBe(initialState)
+  })
+
+  it('stays on the reveal screen until the last player has seen their card', () => {
+    const s = gameReducer(initialState, { type: 'START_GAME', config, bank, rng: () => 0 })
+    expect(gameReducer(s, { type: 'NEXT_REVEAL' })).toMatchObject({
+      screen: 'reveal',
+      revealIndex: 1,
+    })
+  })
+
+  describe('eliminations', () => {
+    const voteFor = (type: 'CAST_VOTE' | 'GUESS_FAILED', who: (s: GameState) => string) => {
+      const s = startAndReachVote(config)
+      const id = who(s)
+      return gameReducer(
+        s,
+        type === 'CAST_VOTE' ? { type, votedPlayerId: id } : { type, playerId: id },
+      )
+    }
+
+    it.each(['CAST_VOTE', 'GUESS_FAILED'] as const)(
+      '%s ends the game for the right side',
+      (type) => {
+        const impostor = voteFor(type, (s) => s.assignment!.impostorIds[0]!)
+        expect(impostor.outcome).toMatchObject({
+          winner: 'crew',
+          votedWasImpostor: true,
+          word: 'Playa',
+        })
+        expect(impostor.outcome!.impostorIds).toEqual(impostor.assignment!.impostorIds)
+        const crew = voteFor(type, (s) => crewIds(s)[0]!)
+        expect(crew.outcome).toMatchObject({ winner: 'impostors', votedWasImpostor: false })
+        expect(crew.screen).toBe('elimination')
+      },
+    )
+
+    it('marks a failed guess on the elimination', () => {
+      const s = voteFor('GUESS_FAILED', (st) => crewIds(st)[0]!)
+      expect(s.lastElimination?.fromFailedGuess).toBe(true)
+      expect(s.votedPlayerId).toBe(crewIds(s)[0])
+    })
+
+    it('GUESS_FAILED keeps the game going while the crew outnumbers the impostors', () => {
+      const cfg = { ...config, players: ['Ana', 'Ben', 'Cleo', 'Dan', 'Eve'] }
+      const s = startAndReachVote(cfg)
+      const out = gameReducer(s, { type: 'GUESS_FAILED', playerId: crewIds(s)[0]! })
+      expect(out.outcome).toBeNull()
+    })
   })
 
   describe('vote cancel and tie', () => {
@@ -157,10 +217,11 @@ describe('gameReducer', () => {
       expect(s.eliminatedIds).toEqual([])
     })
 
-    it('ignores both actions outside the vote screen', () => {
+    it('ignores them, and NEXT_ROUND, outside their screens', () => {
       const round = { ...startAndReachVote(config), screen: 'round' as const }
       expect(gameReducer(round, { type: 'CANCEL_VOTE' })).toBe(round)
       expect(gameReducer(round, { type: 'VOTE_TIED' })).toBe(round)
+      expect(gameReducer(round, { type: 'NEXT_ROUND' })).toBe(round)
     })
   })
 })

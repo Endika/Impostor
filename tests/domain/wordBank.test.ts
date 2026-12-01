@@ -46,6 +46,11 @@ describe('InMemoryWordBank', () => {
     })
   })
 
+  it('skips categories that have no words', () => {
+    const bank = new InMemoryWordBank(fixture)
+    expect(bank.pick(['missing', 'music'], 'en', () => 0).word).toBe('Drums')
+  })
+
   it('throws when no words exist for the locale/categories', () => {
     const bank = new InMemoryWordBank(fixture)
     expect(() => bank.pick(['music'], 'ca', () => 0)).toThrow('no_words_available')

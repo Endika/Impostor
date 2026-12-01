@@ -30,4 +30,14 @@ describe('usedWords storage', () => {
     expect(loadUsedWords('es')).toEqual(['Playa'])
     expect(loadUsedWords('en')).toEqual(['Beach'])
   })
+
+  it('keeps only the words from what is stored', () => {
+    window.localStorage.setItem('impostor.usedWords.es', JSON.stringify(['Playa', 5, null]))
+    expect(loadUsedWords('es')).toEqual(['Playa'])
+  })
+
+  it.each(['{nope', '{"0":"Playa"}', 'null', '"Playa"'])('ignores stored %s', (raw) => {
+    window.localStorage.setItem('impostor.usedWords.es', raw)
+    expect(loadUsedWords('es')).toEqual([])
+  })
 })

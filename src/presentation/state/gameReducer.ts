@@ -56,6 +56,16 @@ export type GameAction =
   | { type: 'LEAVE_GAME' }
   | { type: 'RESET' }
 
+function outcomeOf(assignment: Assignment, elim: EliminationResult): GameOutcome | null {
+  if (elim.status === 'continue') return null
+  return {
+    winner: elim.status === 'crew_win' ? 'crew' : 'impostors',
+    votedWasImpostor: elim.votedWasImpostor,
+    word: assignment.word,
+    impostorIds: assignment.impostorIds,
+  }
+}
+
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'START_GAME': {
@@ -63,8 +73,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         action.config,
         action.bank,
         action.rng,
-        action.excludeWords ?? [],
-        action.impostorStreaks ?? {},
+        action.excludeWords,
+        action.impostorStreaks,
       )
       return {
         ...state,
@@ -103,15 +113,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'GUESS_FAILED': {
       if (!state.assignment) return state
       const elim = resolveElimination(state.assignment, state.eliminatedIds, action.playerId)
-      const outcome: GameOutcome | null =
-        elim.status === 'continue'
-          ? null
-          : {
-              winner: elim.status === 'crew_win' ? 'crew' : 'impostors',
-              votedWasImpostor: elim.votedWasImpostor,
-              word: state.assignment.word,
-              impostorIds: state.assignment.impostorIds,
-            }
+      const outcome = outcomeOf(state.assignment, elim)
       // The risky guesser was wrong, so they are eliminated and the usual win
       // checks apply (e.g. if they were the last impostor, the crew wins).
       return {
@@ -126,15 +128,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'CAST_VOTE': {
       if (!state.assignment) return state
       const elim = resolveElimination(state.assignment, state.eliminatedIds, action.votedPlayerId)
-      const outcome: GameOutcome | null =
-        elim.status === 'continue'
-          ? null
-          : {
-              winner: elim.status === 'crew_win' ? 'crew' : 'impostors',
-              votedWasImpostor: elim.votedWasImpostor,
-              word: state.assignment.word,
-              impostorIds: state.assignment.impostorIds,
-            }
+      const outcome = outcomeOf(state.assignment, elim)
       // Always land on the elimination screen, even on a terminal status, so
       // an eliminated impostor can still attempt a last-chance word guess.
       return {

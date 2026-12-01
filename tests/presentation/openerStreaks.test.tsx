@@ -60,6 +60,20 @@ describe('opener streaks storage', () => {
     expect(loadOpenerStreaks()).toEqual({ Ana: 1, Ben: 1, Cleo: 0, Dan: 0 })
   })
 
+  it('stores the streaks with the key of the last round', () => {
+    const a = deal()
+    recordOpener(a, 2, a.players, a.players[1]!.id)
+    expect(JSON.parse(window.localStorage.getItem('impostor.openerStreaks')!)).toEqual({
+      lastRoundKey: `${a.players[0]!.id}:2`,
+      streaks: { Ana: 0, Ben: 1, Cleo: 0, Dan: 0 },
+    })
+  })
+
+  it('records nothing for a deal without players', () => {
+    recordOpener({ ...deal(), players: [] }, 1, [], 'x')
+    expect(window.localStorage.getItem('impostor.openerStreaks')).toBeNull()
+  })
+
   it('does not count twice when a saved game is restored on reload', () => {
     const started = gameReducer(initialState, {
       type: 'START_GAME',

@@ -114,6 +114,12 @@ describe('validateConfig', () => {
     })
   })
 
+  it('accepts a random maximum of exactly 1', () => {
+    expect(validateConfig({ ...base, randomImpostors: true, maxRandomImpostors: 1 })).toEqual({
+      ok: true,
+    })
+  })
+
   it('rejects a random maximum below 1', () => {
     expect(validateConfig({ ...base, randomImpostors: true, maxRandomImpostors: 0 })).toEqual({
       ok: false,

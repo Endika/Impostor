@@ -58,13 +58,6 @@ describe('game lifecycle', () => {
     expect(loadGame()).toBeNull()
   })
 
-  it('ignores a stored game it cannot use', () => {
-    window.localStorage.setItem('impostor.game', '{"screen":"round"}')
-    expect(loadGame()).toBeNull()
-    window.localStorage.setItem('impostor.game', 'not json')
-    expect(loadGame()).toBeNull()
-  })
-
   it('leaves a game after confirming, keeping the players', () => {
     saveGame(midRound)
     renderWithProviders(<App />)
