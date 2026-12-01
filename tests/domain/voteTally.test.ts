@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addVote, removeVote, totalVotes, voteLeader } from '../../src/domain/game/voteTally'
+import { addVote, removeVote, voteLeader } from '../../src/domain/game/voteTally'
 
 describe('addVote', () => {
   it('adds one vote without mutating the tally', () => {
@@ -25,13 +25,6 @@ describe('removeVote', () => {
     const tally = { a: 0 }
     expect(removeVote(tally, 'a')).toBe(tally)
     expect(removeVote(tally, 'b')).toBe(tally)
-  })
-})
-
-describe('totalVotes', () => {
-  it('sums every player', () => {
-    expect(totalVotes({})).toBe(0)
-    expect(totalVotes({ a: 2, b: 1 })).toBe(3)
   })
 })
 

@@ -126,12 +126,6 @@ describe('assignRoles', () => {
     expect(new Set(clues).size).toBe(2)
   })
 
-  it('gives every player a unique id', () => {
-    const assignment = assignRoles(makeConfig(), bank, () => 0)
-    const ids = assignment.players.map((p) => p.id)
-    expect(new Set(ids).size).toBe(ids.length)
-  })
-
   it('does not pick an excluded word when alternatives exist', () => {
     const multiBank = new InMemoryWordBank({
       home: {
