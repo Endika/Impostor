@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.28.2](https://github.com/Endika/Impostor/compare/v1.28.1...v1.28.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump zod to 4.6.7 ([0db3d6a](https://github.com/Endika/Impostor/commit/0db3d6a478a2501e7d04ad8874024ffc756af6aa))
+
 ## [1.28.1](https://github.com/Endika/Impostor/compare/v1.28.0...v1.28.1) (2026-12-01)
 
 
