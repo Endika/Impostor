@@ -19,3 +19,7 @@ pnpm-debug.log*
 Thumbs.db
 
 *.local
+
+# Mutation testing scratch.
+.stryker-tmp/
+reports/
