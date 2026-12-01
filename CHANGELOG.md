@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.28.1](https://github.com/Endika/Impostor/compare/v1.28.0...v1.28.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([933541c](https://github.com/Endika/Impostor/commit/933541c46b28ea9b530f61e30f6607912887235b))
+
 ## [1.28.0](https://github.com/Endika/Impostor/compare/v1.27.1...v1.28.0) (2026-11-23)
 
 
