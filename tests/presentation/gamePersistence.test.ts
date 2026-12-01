@@ -35,12 +35,17 @@ describe('game persistence', () => {
     vi.restoreAllMocks()
   })
 
-  it.each(['guess', 'elimination'] as const)('keeps a game on the %s screen', (screen) => {
-    saveGame(playing(screen))
-    expect(loadGame()).toEqual(playing(screen))
-  })
+  it.each(['reveal', 'round', 'vote', 'guess', 'elimination'] as const)(
+    'keeps a game on the %s screen',
+    (screen) => {
+      saveGame(playing(screen))
+      expect(loadGame()).toEqual(playing(screen))
+    },
+  )
 
   it.each([
+    ['setup', playing('setup')],
+    ['result', playing('result')],
     ['no assignment', { ...playing('round'), assignment: null }],
     ['no config', { ...playing('round'), config: null }],
   ])('does not keep a game with %s', (_, state) => {
