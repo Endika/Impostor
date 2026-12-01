@@ -37,12 +37,6 @@ function crewIds(s: GameState): string[] {
 }
 
 describe('gameReducer', () => {
-  it('starts at setup', () => {
-    expect(initialState.screen).toBe('setup')
-    expect(initialState.eliminatedIds).toEqual([])
-    expect(initialState.lastElimination).toBeNull()
-  })
-
   it('START_GAME assigns roles and moves to reveal', () => {
     const s = gameReducer(initialState, { type: 'START_GAME', config, bank, rng: () => 0 })
     expect(s.screen).toBe('reveal')

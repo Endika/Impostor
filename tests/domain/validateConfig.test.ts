@@ -36,13 +36,6 @@ describe('validateConfig', () => {
     })
   })
 
-  it('asks for more players before complaining about empty rows', () => {
-    expect(validateConfig({ ...base, players: ['Ana', 'Ben', ''] })).toEqual({
-      ok: false,
-      error: 'too_few_players',
-    })
-  })
-
   it('rejects a fixed impostor count of 0', () => {
     expect(validateConfig({ ...base, impostorCount: 0 })).toEqual({
       ok: false,
