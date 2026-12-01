@@ -8,7 +8,7 @@ export function assignRoles(
   config: GameConfig,
   bank: WordBank,
   rng: Rng,
-  excludeWords: string[] = [],
+  excludeWords?: string[],
   streaks: Record<string, number> = {},
 ): Assignment {
   const impostorCount = config.randomImpostors
@@ -21,13 +21,13 @@ export function assignRoles(
     excludeWords,
   )
   const impostorOrder = drawByStreaks(config.players, impostorCount, streaks, rng)
-  const impostorRank = new Map(impostorOrder.map((idx, rank) => [idx, rank]))
 
   // Decide each impostor's personal clue.
   const cluesByRank = ((): (string | null)[] => {
-    if (!config.impostorSeesClue) return impostorOrder.map(() => null)
+    if (!config.impostorSeesClue) return []
     if (config.differentCluePerImpostor && impostorCount > 1) {
       const shuffled = [...hints]
+      // Stryker disable next-line EqualityOperator: i >= 0 only swaps index 0 with itself
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1))
         ;[shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!]
@@ -38,15 +38,14 @@ export function assignRoles(
     return impostorOrder.map(() => shared)
   })()
 
-  const players: Player[] = config.players.map((name, i) => {
-    const rank = impostorRank.get(i)
-    return {
-      id: uuidv7(),
-      name,
-      isImpostor: rank !== undefined,
-      clue: rank !== undefined ? (cluesByRank[rank] ?? null) : null,
-    }
-  })
+  const clueByIndex = new Map(impostorOrder.map((idx, rank) => [idx, cluesByRank[rank] ?? null]))
+
+  const players: Player[] = config.players.map((name, i) => ({
+    id: uuidv7(),
+    name,
+    isImpostor: clueByIndex.has(i),
+    clue: clueByIndex.get(i) ?? null,
+  }))
   return {
     players,
     word,

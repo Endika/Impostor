@@ -58,17 +58,42 @@ describe('impostor streaks storage', () => {
     expect(loadImpostorStreaks()[impostor]).toBe(1)
   })
 
-  it('sanitizes invalid stored values to 0', () => {
+  it.each([
+    [
+      'sanitizes invalid values to 0',
+      { Ana: -1, Ben: 1.5, Cleo: 'x', Dan: 2 },
+      { Ana: 0, Ben: 0, Cleo: 0, Dan: 2 },
+    ],
+    ['ignores a list', [3], {}],
+    ['ignores a string', 'ab', {}],
+    ['ignores null', null, {}],
+  ])('reads stored streaks: %s', (_, streaks, expected) => {
     window.localStorage.setItem(
       'impostor.impostorStreaks',
-      JSON.stringify({ lastAssignmentId: null, streaks: { Ana: -1, Ben: 1.5, Cleo: 'x', Dan: 2 } }),
+      JSON.stringify({ lastAssignmentId: null, streaks }),
     )
-    expect(loadImpostorStreaks()).toEqual({ Ana: 0, Ben: 0, Cleo: 0, Dan: 2 })
+    expect(loadImpostorStreaks()).toEqual(expected)
   })
 
-  it('survives corrupt storage', () => {
-    window.localStorage.setItem('impostor.impostorStreaks', '{nope')
+  it.each(['{nope', 'null', '5', '"text"', '[1]'])('survives stored %s', (raw) => {
+    window.localStorage.setItem('impostor.impostorStreaks', raw)
     expect(loadImpostorStreaks()).toEqual({})
+  })
+
+  it('stores the streaks with the id of the last deal', () => {
+    const a = deal()
+    recordAssignment(a)
+    expect(JSON.parse(window.localStorage.getItem('impostor.impostorStreaks')!)).toEqual({
+      lastAssignmentId: a.players[0]!.id,
+      streaks: Object.fromEntries(a.players.map((p) => [p.name, p.isImpostor ? 1 : 0])),
+    })
+  })
+
+  it('records nothing for a deal without players', () => {
+    recordAssignment(deal())
+    const before = window.localStorage.getItem('impostor.impostorStreaks')
+    recordAssignment({ ...deal(), players: [] })
+    expect(window.localStorage.getItem('impostor.impostorStreaks')).toBe(before)
   })
 
   it('does not add twice when a saved game is restored on reload', () => {

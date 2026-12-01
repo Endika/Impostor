@@ -21,24 +21,16 @@ describe('poolWords', () => {
 describe('nextUsedWords', () => {
   const pool = ['A1', 'A2', 'A3']
 
-  it('appends the played word while the pool is not exhausted', () => {
-    expect(nextUsedWords(['A1'], 'A2', pool)).toEqual(['A1', 'A2'])
-  })
-
-  it('does not duplicate an already used word', () => {
-    expect(nextUsedWords(['A1'], 'A1', pool)).toEqual(['A1'])
-  })
-
-  it('keeps only the played word of the pool once the pool is complete', () => {
-    expect(nextUsedWords(['A1', 'A2'], 'A3', pool)).toEqual(['A3'])
-  })
-
-  it('keeps used words outside the pool', () => {
-    expect(nextUsedWords(['B1', 'A1', 'A2'], 'A3', pool)).toEqual(['B1', 'A3'])
-  })
-
-  it('ignores an empty pool', () => {
-    expect(nextUsedWords(['A1'], 'A2', [])).toEqual(['A1', 'A2'])
+  it.each([
+    ['appends the played word while the pool is not exhausted', ['A1'], 'A2', pool, ['A1', 'A2']],
+    ['does not duplicate an already used word', ['A1'], 'A1', pool, ['A1']],
+    ['keeps the order when the pool is not exhausted', ['A2', 'A1'], 'A2', pool, ['A2', 'A1']],
+    ['keeps only the played word once the pool is complete', ['A1', 'A2'], 'A3', pool, ['A3']],
+    ['keeps used words outside the pool', ['B1', 'A1', 'A2'], 'A3', pool, ['B1', 'A3']],
+    ['does not repeat a played word outside the pool', ['A1'], 'X', ['A1'], ['X']],
+    ['ignores an empty pool', ['A2', 'A1'], 'A2', [], ['A2', 'A1']],
+  ])('%s', (_, used, played, wordPool, expected) => {
+    expect(nextUsedWords(used, played, wordPool)).toEqual(expected)
   })
 })
 

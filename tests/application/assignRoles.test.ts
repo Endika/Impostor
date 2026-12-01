@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { mulberry32 } from '../helpers/mulberry32'
 import { assignRoles } from '../../src/application/assignRoles'
 import { InMemoryWordBank } from '../../src/domain/content/InMemoryWordBank'
 import type { GameConfig } from '../../src/domain/game/types'
@@ -143,5 +144,54 @@ describe('assignRoles', () => {
     // rng=0 would normally pick 'Playa'; excluding it leaves only 'Montaña'.
     const assignment = assignRoles(makeConfig(), multiBank, () => 0, ['Playa'])
     expect(assignment.word).toBe('Montaña')
+  })
+
+  describe('clue draws', () => {
+    const bigBank = new InMemoryWordBank({
+      home: { es: [{ word: 'Playa', hints: ['Costa', 'Arena', 'Sol', 'Mar'] }] },
+    })
+    const clues = (overrides: Partial<GameConfig>, seed: number) =>
+      assignRoles(makeConfig({ impostorSeesClue: true, ...overrides }), bigBank, mulberry32(seed))
+        .players.filter((p) => p.isImpostor)
+        .map((p) => p.clue)
+
+    it('shuffles the hints so every ordered pair can reach two impostors', () => {
+      const pairs = new Set<string>()
+      for (let seed = 0; seed < 400; seed++) {
+        const drawn = clues({ differentCluePerImpostor: true }, seed)
+        expect(new Set(drawn).size).toBe(2)
+        expect(drawn).not.toContain(null)
+        pairs.add(drawn.join('>'))
+      }
+      expect(pairs.size).toBe(12)
+    })
+
+    it('draws a lone impostors hint from all of them', () => {
+      const seen = new Set<string | null>()
+      for (let seed = 0; seed < 200; seed++) seen.add(clues({ impostorCount: 1 }, seed)[0]!)
+      expect(seen).toEqual(new Set(['Costa', 'Arena', 'Sol', 'Mar']))
+    })
+
+    it('does not shuffle the hints for a lone impostor', () => {
+      const config = makeConfig({
+        impostorSeesClue: true,
+        impostorCount: 1,
+        differentCluePerImpostor: true,
+      })
+      const impostor = assignRoles(config, bigBank, () => 0).players.find((p) => p.isImpostor)
+      expect(impostor!.clue).toBe('Costa')
+    })
+  })
+
+  it('does not exclude any word by default', () => {
+    const only = new InMemoryWordBank({
+      home: {
+        es: [
+          { word: 'Stryker was here', hints: ['a'] },
+          { word: 'Otra', hints: ['b'] },
+        ],
+      },
+    })
+    expect(assignRoles(makeConfig(), only, () => 0).word).toBe('Stryker was here')
   })
 })

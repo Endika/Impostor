@@ -22,8 +22,7 @@ export function voteLeader(tally: VoteTally): VoteLeader {
   const top = Math.max(0, ...Object.values(tally))
   if (top === 0) return { kind: 'none' }
   const playerIds = Object.keys(tally).filter((id) => tally[id] === top)
-  const [first] = playerIds
-  return playerIds.length === 1 && first !== undefined
-    ? { kind: 'leader', playerId: first }
+  return playerIds.length === 1
+    ? { kind: 'leader', playerId: playerIds[0]! }
     : { kind: 'tie', playerIds }
 }
