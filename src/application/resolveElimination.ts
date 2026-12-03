@@ -1,6 +1,6 @@
 import type { Assignment } from '../domain/game/types'
 
-export type RoundStatus = 'crew_win' | 'impostor_win' | 'continue'
+type RoundStatus = 'crew_win' | 'impostor_win' | 'continue'
 
 export interface EliminationResult {
   votedPlayerId: string
