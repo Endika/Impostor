@@ -26,10 +26,6 @@ export interface Assignment {
   impostorIds: string[]
 }
 
-export interface Vote {
-  votedPlayerId: string
-}
-
 export interface GameOutcome {
   winner: 'crew' | 'impostors'
   votedWasImpostor: boolean
