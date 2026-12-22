@@ -18,3 +18,12 @@ jobs:
     uses: Endika/.github/.github/workflows/web-ci.yml@v1
     with:
       mutation-timeout: 75
+      mutation-include: |
+        ^src/.*\.ts$
+      mutation-exclude: |
+        ^src/content/categories/
+        ^src/presentation/audio/
+        ^src/presentation/i18n/
+        ^src/presentation/components/use[A-Z][A-Za-z]+\.ts$
+        ^src/presentation/state/(gameContext|useGame)\.ts$
+        /types\.ts$
