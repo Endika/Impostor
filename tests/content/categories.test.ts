@@ -72,7 +72,7 @@ describe('bundled categories', () => {
         total += count
         min = Math.min(min, count)
       }
-    // eslint-disable-next-line no-console
+    // biome-ignore lint/suspicious/noConsole: the totals are worth seeing in the output
     console.log(`[categories] grand total words: ${total}; min per (category,locale): ${min}`)
     expect(total).toBeGreaterThanOrEqual(1000)
   })
