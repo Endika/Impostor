@@ -1,9 +1,9 @@
-import { describe, it, expect } from 'vitest'
 import { fireEvent, screen, within } from '@testing-library/react'
-import { renderWithProviders } from '../helpers/renderWithProviders'
+import { describe, expect, it } from 'vitest'
+import type { Assignment, GameConfig } from '../../src/domain/game/types'
 import { RoundScreen } from '../../src/presentation/screens/RoundScreen'
 import type { GameState } from '../../src/presentation/state/gameReducer'
-import type { Assignment, GameConfig } from '../../src/domain/game/types'
+import { renderWithProviders } from '../helpers/renderWithProviders'
 
 const config: GameConfig = {
   players: ['Ana', 'Ben', 'Cleo'],

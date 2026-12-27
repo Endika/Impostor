@@ -1,8 +1,8 @@
-import { describe, it, expect } from 'vitest'
-import { gameReducer, initialState } from '../../src/presentation/state/gameReducer'
+import { describe, expect, it } from 'vitest'
 import { InMemoryWordBank } from '../../src/domain/content/InMemoryWordBank'
-import type { GameAction, GameState } from '../../src/presentation/state/gameReducer'
 import type { GameConfig } from '../../src/domain/game/types'
+import type { GameAction, GameState } from '../../src/presentation/state/gameReducer'
+import { gameReducer, initialState } from '../../src/presentation/state/gameReducer'
 
 const bank = new InMemoryWordBank({
   home: { es: [{ word: 'Playa', hints: ['Costa', 'Arena', 'Sol'] }] },

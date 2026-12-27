@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
-import { renderWithProviders } from '../helpers/renderWithProviders'
-import { VoteScreen } from '../../src/presentation/screens/VoteScreen'
-import { useGame } from '../../src/presentation/state/useGame'
-import { initialState, type GameState } from '../../src/presentation/state/gameReducer'
+import { describe, expect, it } from 'vitest'
 import type { Assignment, GameConfig } from '../../src/domain/game/types'
+import { VoteScreen } from '../../src/presentation/screens/VoteScreen'
+import { type GameState, initialState } from '../../src/presentation/state/gameReducer'
+import { useGame } from '../../src/presentation/state/useGame'
+import { renderWithProviders } from '../helpers/renderWithProviders'
 
 const config: GameConfig = {
   players: ['Ana', 'Ben', 'Cleo'],

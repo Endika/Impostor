@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Assignment, Player } from '../../domain/game/types'
 import { Button } from './Button'
-import { useModalDialog } from './useModalDialog'
 import { RoleCard } from './RoleCard'
 import { roleCardFace } from './roleCardFace'
+import { useModalDialog } from './useModalDialog'
 
 interface PeekCardProps {
   player: Player

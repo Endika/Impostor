@@ -1,14 +1,14 @@
-import { useEffect, useRef, type ComponentType } from 'react'
+import { type ComponentType, useEffect, useRef } from 'react'
 import { Layout } from './components/Layout'
-import { useGame } from './state/useGame'
-import { SetupScreen } from './screens/SetupScreen'
+import { EliminationScreen } from './screens/EliminationScreen'
+import { GuessScreen } from './screens/GuessScreen'
+import { ResultScreen } from './screens/ResultScreen'
 import { RevealScreen } from './screens/RevealScreen'
 import { RoundScreen } from './screens/RoundScreen'
+import { SetupScreen } from './screens/SetupScreen'
 import { VoteScreen } from './screens/VoteScreen'
-import { GuessScreen } from './screens/GuessScreen'
-import { EliminationScreen } from './screens/EliminationScreen'
-import { ResultScreen } from './screens/ResultScreen'
 import type { GameState } from './state/gameReducer'
+import { useGame } from './state/useGame'
 
 const SCREENS: Record<GameState['screen'], ComponentType> = {
   setup: SetupScreen,

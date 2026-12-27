@@ -1,5 +1,5 @@
-import { useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
+import { type ReactNode, useRef } from 'react'
 import { useModalDialog } from './useModalDialog'
 
 interface SheetProps {

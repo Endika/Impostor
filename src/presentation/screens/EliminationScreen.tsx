@@ -1,9 +1,9 @@
-import { useTranslation } from 'react-i18next'
 import { CircleX, UserCheck, UserX } from 'lucide-react'
-import { useGame } from '../state/useGame'
+import { useTranslation } from 'react-i18next'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { ConfirmButton } from '../components/ConfirmButton'
+import { useGame } from '../state/useGame'
 
 export function EliminationScreen() {
   const { t } = useTranslation()

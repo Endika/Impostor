@@ -1,14 +1,14 @@
+import { RotateCcw, Settings2, Trophy, VenetianMask } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { RotateCcw, Settings2, Trophy, VenetianMask } from 'lucide-react'
 import { categoryData } from '../../content/categories'
 import { InMemoryWordBank } from '../../domain/content/InMemoryWordBank'
-import { useGame } from '../state/useGame'
 import { useAudio } from '../audio/useAudio'
-import { loadUsedWords } from '../state/usedWords'
-import { loadImpostorStreaks } from '../state/impostorStreaks'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
+import { loadImpostorStreaks } from '../state/impostorStreaks'
+import { loadUsedWords } from '../state/usedWords'
+import { useGame } from '../state/useGame'
 
 // Crew-win confetti from the palette; hidden under prefers-reduced-motion.
 const CONFETTI = [

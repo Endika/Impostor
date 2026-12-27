@@ -1,21 +1,12 @@
-import { useEffect, useId, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { categoryData, categoryIds } from '../../content/categories'
-import { InMemoryWordBank } from '../../domain/content/InMemoryWordBank'
-import { validateConfig } from '../../domain/game/validateConfig'
-import { maxImpostorsFor } from '../../domain/game/impostorLimits'
-import type { GameConfig, LocaleCode } from '../../domain/game/types'
-import { useGame } from '../state/useGame'
-import { useAudio } from '../audio/useAudio'
 import {
+  type Announcements,
+  closestCenter,
   DndContext,
+  type DragEndEvent,
   KeyboardSensor,
   PointerSensor,
-  closestCenter,
   useSensor,
   useSensors,
-  type Announcements,
-  type DragEndEvent,
 } from '@dnd-kit/core'
 import {
   SortableContext,
@@ -23,17 +14,26 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import { Check, ChevronDown, CircleHelp, Plus, Settings2, X } from 'lucide-react'
+import { useEffect, useId, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { categoryData, categoryIds } from '../../content/categories'
+import { InMemoryWordBank } from '../../domain/content/InMemoryWordBank'
+import { maxImpostorsFor } from '../../domain/game/impostorLimits'
+import type { GameConfig, LocaleCode } from '../../domain/game/types'
+import { validateConfig } from '../../domain/game/validateConfig'
+import { useAudio } from '../audio/useAudio'
 import { Button } from '../components/Button'
 import { Card, SectionLabel } from '../components/Card'
 import { Input } from '../components/Input'
+import { RulesSheet } from '../components/RulesSheet'
 import { SortablePlayerRow } from '../components/SortablePlayerRow'
 import { Stepper } from '../components/Stepper'
 import { Toggle } from '../components/Toggle'
-import { RulesSheet } from '../components/RulesSheet'
+import i18n from '../i18n'
+import { loadImpostorStreaks } from '../state/impostorStreaks'
 import { loadConfig, saveConfig } from '../state/persistence'
 import { loadUsedWords } from '../state/usedWords'
-import { loadImpostorStreaks } from '../state/impostorStreaks'
-import i18n from '../i18n'
+import { useGame } from '../state/useGame'
 import { createRow, moveRow, rowsFromNames } from './playerRows'
 
 const LOCALES: LocaleCode[] = ['ca', 'en', 'es', 'eu', 'gl', 'va']

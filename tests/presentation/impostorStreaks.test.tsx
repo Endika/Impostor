@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { InMemoryWordBank } from '../../src/domain/content/InMemoryWordBank'
 import type { GameConfig } from '../../src/domain/game/types'
-import { gameReducer, initialState } from '../../src/presentation/state/gameReducer'
-import { saveGame } from '../../src/presentation/state/gamePersistence'
-import { loadImpostorStreaks, recordAssignment } from '../../src/presentation/state/impostorStreaks'
-import { renderWithProviders } from '../helpers/renderWithProviders'
 import App from '../../src/presentation/App'
+import { saveGame } from '../../src/presentation/state/gamePersistence'
+import { gameReducer, initialState } from '../../src/presentation/state/gameReducer'
+import { loadImpostorStreaks, recordAssignment } from '../../src/presentation/state/impostorStreaks'
 import { mulberry32 } from '../helpers/mulberry32'
+import { renderWithProviders } from '../helpers/renderWithProviders'
 
 const bank = new InMemoryWordBank({
   home: { en: [{ word: 'Beach', hints: ['Coast', 'Sand'] }] },

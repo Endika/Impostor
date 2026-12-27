@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { validateConfig } from '../../src/domain/game/validateConfig'
 import type { GameConfig } from '../../src/domain/game/types'
+import { validateConfig } from '../../src/domain/game/validateConfig'
 
 const base: GameConfig = {
   players: ['Ana', 'Ben', 'Cleo'],

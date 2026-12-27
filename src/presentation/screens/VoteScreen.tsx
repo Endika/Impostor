@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useGame } from '../state/useGame'
-import { useAudio } from '../audio/useAudio'
-import { Button } from '../components/Button'
-import { VoteRow } from '../components/VoteRow'
 import {
   addVote,
   removeVote,
   totalVotes,
-  voteLeader,
   type VoteTally,
+  voteLeader,
 } from '../../domain/game/voteTally'
+import { useAudio } from '../audio/useAudio'
+import { Button } from '../components/Button'
+import { VoteRow } from '../components/VoteRow'
+import { useGame } from '../state/useGame'
 
 export function VoteScreen() {
   const { t } = useTranslation()

@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
-import { renderWithProviders } from '../helpers/renderWithProviders'
-import { RoundScreen } from '../../src/presentation/screens/RoundScreen'
-import { useGame } from '../../src/presentation/state/useGame'
-import type { GameState } from '../../src/presentation/state/gameReducer'
+import { describe, expect, it } from 'vitest'
 import type { Assignment } from '../../src/domain/game/types'
+import { RoundScreen } from '../../src/presentation/screens/RoundScreen'
+import type { GameState } from '../../src/presentation/state/gameReducer'
+import { useGame } from '../../src/presentation/state/useGame'
+import { renderWithProviders } from '../helpers/renderWithProviders'
 
 const starterLine = (re: RegExp) => (_: string, el: Element | null) =>
   el?.tagName === 'P' && re.test(el.textContent ?? '')
