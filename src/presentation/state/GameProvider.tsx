@@ -45,6 +45,7 @@ export function GameProvider({
   // Record each newly assigned word so no-repeat selection accumulates across
   // games within a session. Depends only on the assignment identity, so it
   // runs once per assignment.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
   useEffect(() => {
     if (state.assignment && state.config) {
       addUsedWord(
@@ -54,18 +55,17 @@ export function GameProvider({
       )
       recordAssignment(state.assignment)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.assignment])
 
   // Count the opener once it is final. The round key makes it idempotent, so a
   // reload that restores the same starter and round never counts it twice.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only a new starter or round counts
   useEffect(() => {
     const { assignment, starterId, round, eliminatedIds } = state
     if (!assignment || !starterId) return
     const alive = assignment.players.filter((p) => !eliminatedIds.includes(p.id))
     if (!alive.some((p) => p.id === starterId)) return
     recordOpener(assignment, round, alive, starterId)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.starterId, state.round])
 
   return <GameContext.Provider value={{ state, dispatch }}>{children}</GameContext.Provider>

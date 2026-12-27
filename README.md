@@ -77,7 +77,7 @@ npm run dev
 | `npm run dev`        | Start the dev server                      |
 | `npm run build`      | Production build (`tsc -b && vite build`) |
 | `npm run test:run`   | Run tests once                            |
-| `npm run lint`       | ESLint (zero warnings)                    |
+| `npm run lint`       | Biome: lint, format and import order      |
 | `npm run type:check` | TypeScript type check                     |
 
 CI runs the format check, lint, type check, tests, and the production build on every PR.

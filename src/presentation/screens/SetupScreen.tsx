@@ -93,12 +93,11 @@ export function SetupScreen() {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [rulesOpen, setRulesOpen] = useState(false)
 
-  // Apply the remembered language once on mount.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: apply the remembered language once on mount
   useEffect(() => {
     if (saved?.locale && i18n.language !== saved.locale) {
       void i18n.changeLanguage(saved.locale)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // At least two impostors are possible either when random mode could draw them
