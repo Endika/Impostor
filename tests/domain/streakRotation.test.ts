@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { drawByStreaks, streakWeight, nextStreaks } from '../../src/domain/game/streakRotation'
+import { drawByStreaks, nextStreaks, streakWeight } from '../../src/domain/game/streakRotation'
 import { mulberry32 } from '../helpers/mulberry32'
 
 const names = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva']

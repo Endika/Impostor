@@ -1,5 +1,5 @@
-import type { ButtonHTMLAttributes } from 'react'
 import { Check } from 'lucide-react'
+import type { ButtonHTMLAttributes } from 'react'
 
 interface PlayerRowProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   name: string

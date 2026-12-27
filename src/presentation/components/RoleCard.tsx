@@ -1,6 +1,6 @@
-import { useState, type KeyboardEvent } from 'react'
-import { useTranslation } from 'react-i18next'
 import { Hand } from 'lucide-react'
+import { type KeyboardEvent, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { RoleCardFace } from './roleCardFace'
 
 interface RoleCardProps {

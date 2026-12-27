@@ -1,5 +1,5 @@
 import { assignRoles } from '../../application/assignRoles'
-import { resolveElimination, type EliminationResult } from '../../application/resolveElimination'
+import { type EliminationResult, resolveElimination } from '../../application/resolveElimination'
 import type { WordBank } from '../../domain/content/types'
 import type { Assignment, GameConfig, GameOutcome, Rng } from '../../domain/game/types'
 

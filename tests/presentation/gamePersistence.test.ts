@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { initialState, type GameState } from '../../src/presentation/state/gameReducer'
-import { isInProgress, loadGame, saveGame } from '../../src/presentation/state/gamePersistence'
 import type { Assignment, GameConfig } from '../../src/domain/game/types'
+import { isInProgress, loadGame, saveGame } from '../../src/presentation/state/gamePersistence'
+import { type GameState, initialState } from '../../src/presentation/state/gameReducer'
 
 const config: GameConfig = {
   players: ['Ana', 'Ben', 'Cleo'],

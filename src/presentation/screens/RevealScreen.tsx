@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useGame } from '../state/useGame'
 import { useAudio } from '../audio/useAudio'
 import { Button } from '../components/Button'
 import { RoleCard } from '../components/RoleCard'
 import { roleCardFace } from '../components/roleCardFace'
 import { useWakeLock } from '../components/useWakeLock'
+import { useGame } from '../state/useGame'
 
 export function RevealScreen() {
   const { t } = useTranslation()

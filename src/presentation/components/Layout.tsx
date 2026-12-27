@@ -1,8 +1,8 @@
+import { LogOut } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LogOut } from 'lucide-react'
-import { useGame } from '../state/useGame'
 import { isInProgress } from '../state/gamePersistence'
+import { useGame } from '../state/useGame'
 import { ConfirmButton } from './ConfirmButton'
 import { MaskMark } from './Wordmark'
 

@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react'
+import { type RefObject, useEffect } from 'react'
 
 /** Keeps a native <dialog> in sync with `open`; jsdom lacks showModal, so it falls back to the attribute. */
 export function useModalDialog(ref: RefObject<HTMLDialogElement | null>, open: boolean) {

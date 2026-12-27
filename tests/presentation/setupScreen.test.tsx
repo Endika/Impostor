@@ -1,8 +1,8 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { renderWithProviders } from '../helpers/renderWithProviders'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SetupScreen } from '../../src/presentation/screens/SetupScreen'
 import { useGame } from '../../src/presentation/state/useGame'
+import { renderWithProviders } from '../helpers/renderWithProviders'
 
 function ScreenProbe() {
   const { state } = useGame()

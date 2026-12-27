@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
 import type { TFunction } from 'i18next'
+import { describe, expect, it } from 'vitest'
 import type { Assignment, Player } from '../../src/domain/game/types'
 import { roleCardFace } from '../../src/presentation/components/roleCardFace'
 

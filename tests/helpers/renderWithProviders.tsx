@@ -1,8 +1,8 @@
+import { type RenderResult, render } from '@testing-library/react'
 import type { ReactElement, ReactNode } from 'react'
-import { render, type RenderResult } from '@testing-library/react'
+import i18n from '../../src/presentation/i18n'
 import { GameProvider } from '../../src/presentation/state/GameProvider'
 import type { GameState } from '../../src/presentation/state/gameReducer'
-import i18n from '../../src/presentation/i18n'
 
 interface Options {
   initialState?: GameState

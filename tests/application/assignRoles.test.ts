@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { mulberry32 } from '../helpers/mulberry32'
 import { assignRoles } from '../../src/application/assignRoles'
 import { InMemoryWordBank } from '../../src/domain/content/InMemoryWordBank'
 import type { GameConfig } from '../../src/domain/game/types'
+import { mulberry32 } from '../helpers/mulberry32'
 
 const bank = new InMemoryWordBank({
   home: { es: [{ word: 'Playa', hints: ['Costa', 'Arena', 'Sol'] }] },

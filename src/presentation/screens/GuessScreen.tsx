@@ -1,10 +1,10 @@
+import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft } from 'lucide-react'
-import { useGame } from '../state/useGame'
 import { Button } from '../components/Button'
 import { ConfirmButton } from '../components/ConfirmButton'
 import { PlayerRow } from '../components/PlayerRow'
+import { useGame } from '../state/useGame'
 
 export function GuessScreen() {
   const { t } = useTranslation()

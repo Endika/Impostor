@@ -1,11 +1,11 @@
-import { describe, it, expect } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
-import { renderWithProviders } from '../helpers/renderWithProviders'
-import { GuessScreen } from '../../src/presentation/screens/GuessScreen'
-import { EliminationScreen } from '../../src/presentation/screens/EliminationScreen'
-import { useGame } from '../../src/presentation/state/useGame'
-import type { GameState } from '../../src/presentation/state/gameReducer'
+import { describe, expect, it } from 'vitest'
 import type { Assignment } from '../../src/domain/game/types'
+import { EliminationScreen } from '../../src/presentation/screens/EliminationScreen'
+import { GuessScreen } from '../../src/presentation/screens/GuessScreen'
+import type { GameState } from '../../src/presentation/state/gameReducer'
+import { useGame } from '../../src/presentation/state/useGame'
+import { renderWithProviders } from '../helpers/renderWithProviders'
 
 function ScreenProbe() {
   const { state } = useGame()

@@ -1,6 +1,6 @@
+import { Pause, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Pause, Play, RotateCcw } from 'lucide-react'
 import { Button } from './Button'
 
 const CHOICES = [0, 1, 2, 3, 5] as const

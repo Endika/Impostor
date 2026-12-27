@@ -1,12 +1,12 @@
-import { describe, it, expect, beforeEach } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
-import { renderWithProviders } from '../helpers/renderWithProviders'
-import App from '../../src/presentation/App'
-import { ResultScreen } from '../../src/presentation/screens/ResultScreen'
-import { initialState, type GameState } from '../../src/presentation/state/gameReducer'
-import { loadGame, saveGame } from '../../src/presentation/state/gamePersistence'
+import { beforeEach, describe, expect, it } from 'vitest'
 import type { Assignment, GameConfig } from '../../src/domain/game/types'
+import App from '../../src/presentation/App'
 import i18n from '../../src/presentation/i18n'
+import { ResultScreen } from '../../src/presentation/screens/ResultScreen'
+import { loadGame, saveGame } from '../../src/presentation/state/gamePersistence'
+import { type GameState, initialState } from '../../src/presentation/state/gameReducer'
+import { renderWithProviders } from '../helpers/renderWithProviders'
 
 const config: GameConfig = {
   players: ['Ana', 'Ben', 'Cleo', 'Dan'],

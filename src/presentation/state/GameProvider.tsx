@@ -1,13 +1,13 @@
-import { useEffect, useReducer, useRef, type ReactNode } from 'react'
-import { gameReducer, initialState, type GameState } from './gameReducer'
-import { loadConfig, saveConfig } from './persistence'
-import { loadGame, saveGame } from './gamePersistence'
+import { type ReactNode, useEffect, useReducer, useRef } from 'react'
 import { categoryData } from '../../content/categories'
 import { poolWords } from '../../domain/content/usedWordCycle'
-import { addUsedWord } from './usedWords'
+import { GameContext } from './gameContext'
+import { loadGame, saveGame } from './gamePersistence'
+import { type GameState, gameReducer, initialState } from './gameReducer'
 import { recordAssignment } from './impostorStreaks'
 import { recordOpener } from './openerStreaks'
-import { GameContext } from './gameContext'
+import { loadConfig, saveConfig } from './persistence'
+import { addUsedWord } from './usedWords'
 
 function init(base: GameState): GameState {
   const game = loadGame()

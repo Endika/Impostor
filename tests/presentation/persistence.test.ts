@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach } from 'vitest'
-import { loadConfig, saveConfig } from '../../src/presentation/state/persistence'
+import { beforeEach, describe, expect, it } from 'vitest'
 import type { GameConfig } from '../../src/domain/game/types'
+import { loadConfig, saveConfig } from '../../src/presentation/state/persistence'
 
 const config: GameConfig = {
   players: ['Ana', 'Ben', 'Cleo'],

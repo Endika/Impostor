@@ -1,8 +1,8 @@
 import { uuidv7 } from 'uuidv7'
-import type { Assignment, GameConfig, Player, Rng } from '../domain/game/types'
 import type { WordBank } from '../domain/content/types'
-import { drawByStreaks } from '../domain/game/streakRotation'
 import { maxImpostorsFor } from '../domain/game/impostorLimits'
+import { drawByStreaks } from '../domain/game/streakRotation'
+import type { Assignment, GameConfig, Player, Rng } from '../domain/game/types'
 
 export function assignRoles(
   config: GameConfig,

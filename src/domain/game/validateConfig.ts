@@ -1,5 +1,5 @@
-import type { GameConfig, ValidationResult } from './types'
 import { maxImpostorsFor } from './impostorLimits'
+import type { GameConfig, ValidationResult } from './types'
 
 export function validateConfig(c: GameConfig): ValidationResult {
   const names = c.players.map((n) => n.trim()).filter(Boolean)
