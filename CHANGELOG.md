@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.28.3](https://github.com/Endika/Impostor/compare/v1.28.2...v1.28.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([50aace4](https://github.com/Endika/Impostor/commit/50aace4dee6cd7dd51630b3ba374bdb3e027abc7))
+
 ## [1.28.2](https://github.com/Endika/Impostor/compare/v1.28.1...v1.28.2) (2026-12-01)
 
 
